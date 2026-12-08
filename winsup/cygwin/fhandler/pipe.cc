@@ -1074,6 +1074,12 @@ nt_create (LPSECURITY_ATTRIBUTES sa_ptr, HANDLE &r, HANDLE &w, DWORD psize,
      to be as robust as possible.  */
   while (!r)
     {
+      if (!NT_SUCCESS (err)) {
+        {
+	  r = NULL;
+	  return err;
+	}
+
       static volatile ULONG pipe_unique_id;
       LONG id = InterlockedIncrement ((LONG *) &pipe_unique_id);
       __small_swprintf (pipename_buf + len, L"pipe-nt-%p", id);

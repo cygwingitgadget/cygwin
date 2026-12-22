@@ -16,7 +16,7 @@ override CC = @MINGW_CC@
 override CXX = @MINGW_CXX@
 AM_CPPFLAGS =
 
-noinst_PROGRAMS = cygrun cygload winchild pty-native-input
+noinst_PROGRAMS = cygrun cygload unload-continue winchild pty-native-input
 
 cygrun_SOURCES = \
 	../cygrun.c
@@ -24,6 +24,10 @@ cygrun_SOURCES = \
 cygload_SOURCES = \
 	../winsup.api/cygload.cc
 cygload_LDFLAGS=-static -Wl,-e,cygloadCRTStartup -Wl,--disable-high-entropy-va
+
+unload_continue_SOURCES = \
+	../winsup.api/unload-continue.cc
+unload_continue_LDFLAGS = -static -Wl,-e,unload_continue_CRTStartup -Wl,--disable-high-entropy-va
 
 winchild_SOURCES = \
 	../winsup.api/posix_spawn/winchild.c

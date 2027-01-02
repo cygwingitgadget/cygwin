@@ -1110,6 +1110,19 @@ dtable::fixup_before_fork (DWORD target_proc_id)
   unlock ();
 }
 
+/* Lock or unlock the client handler list of each FIFO reader while a
+   child is being forked. */
+void
+dtable::fifo_fork_lock (bool lock_it)
+{
+  lock ();
+  fhandler_base *fh;
+  for (size_t i = 0; i < size; i++)
+    if ((fh = fds[i]) != NULL && fh->isfifo ())
+      ((fhandler_fifo *) fh)->fork_lock (lock_it);
+  unlock ();
+}
+
 void
 dtable::fixup_before_exec (DWORD target_proc_id)
 {
